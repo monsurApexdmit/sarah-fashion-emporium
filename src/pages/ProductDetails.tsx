@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useMemo } from "react";
 import { useParams, Link } from "react-router-dom";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
@@ -6,6 +6,7 @@ import ProductCard from "@/components/ProductCard";
 import { products } from "@/data/products";
 import { useCart } from "@/context/CartContext";
 import { useWishlist } from "@/context/WishlistContext";
+import { motion, AnimatePresence } from "framer-motion";
 import { Star, Heart, Minus, Plus, Truck, RotateCcw, Shield } from "lucide-react";
 
 const ProductDetails = () => {
@@ -17,6 +18,12 @@ const ProductDetails = () => {
   const [selectedSize, setSelectedSize] = useState<string>("");
   const [selectedColor, setSelectedColor] = useState<string>("");
   const [quantity, setQuantity] = useState(1);
+  const [activeImageIndex, setActiveImageIndex] = useState(0);
+
+  const allImages = useMemo(() => {
+    if (!product) return [];
+    return product.images && product.images.length > 0 ? product.images : [product.image];
+  }, [product]);
 
   if (!product) {
     return (
@@ -48,9 +55,47 @@ const ProductDetails = () => {
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12">
-          {/* Image */}
-          <div className="aspect-[4/5] rounded-lg overflow-hidden bg-secondary">
-            <img src={product.image} alt={product.name} className="w-full h-full object-cover" />
+          {/* Image Gallery */}
+          <div className="flex flex-col gap-4">
+            {/* Main Image */}
+            <div className="aspect-[4/5] rounded-lg overflow-hidden bg-secondary relative">
+              <AnimatePresence mode="wait">
+                <motion.img
+                  key={activeImageIndex}
+                  src={allImages[activeImageIndex]}
+                  alt={`${product.name} - Image ${activeImageIndex + 1}`}
+                  className="w-full h-full object-cover"
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  exit={{ opacity: 0 }}
+                  transition={{ duration: 0.3 }}
+                />
+              </AnimatePresence>
+              {/* Image counter */}
+              {allImages.length > 1 && (
+                <div className="absolute bottom-3 right-3 bg-foreground/60 text-background text-xs font-body px-2.5 py-1 rounded-full backdrop-blur-sm">
+                  {activeImageIndex + 1} / {allImages.length}
+                </div>
+              )}
+            </div>
+            {/* Thumbnails */}
+            {allImages.length > 1 && (
+              <div className="flex gap-3 overflow-x-auto pb-1">
+                {allImages.map((img, i) => (
+                  <button
+                    key={i}
+                    onClick={() => setActiveImageIndex(i)}
+                    className={`w-20 h-24 flex-shrink-0 rounded-md overflow-hidden border-2 transition-all duration-200 ${
+                      activeImageIndex === i
+                        ? "border-gold ring-1 ring-gold/30"
+                        : "border-border hover:border-muted-foreground opacity-70 hover:opacity-100"
+                    }`}
+                  >
+                    <img src={img} alt={`${product.name} thumbnail ${i + 1}`} className="w-full h-full object-cover" loading="lazy" />
+                  </button>
+                ))}
+              </div>
+            )}
           </div>
 
           {/* Details */}
