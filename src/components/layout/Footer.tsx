@@ -12,9 +12,9 @@ const Footer = () => (
             Modern fashion for women and men. Discover curated collections that blend elegance with everyday style.
           </p>
           <div className="flex gap-4 mt-6">
-            {[Facebook, Instagram, Twitter, Youtube].map((Icon, i) => (
-              <a key={i} href="#" className="w-9 h-9 rounded-full border border-primary-foreground/20 flex items-center justify-center hover:bg-gold hover:border-gold transition-colors">
-                <Icon size={16} />
+            {["Fb", "Ig", "Tw", "Yt"].map((label, i) => (
+              <a key={i} href="#" className="w-9 h-9 rounded-full border border-primary-foreground/20 flex items-center justify-center hover:bg-gold hover:border-gold transition-colors text-xs font-body">
+                {label}
               </a>
             ))}
           </div>
