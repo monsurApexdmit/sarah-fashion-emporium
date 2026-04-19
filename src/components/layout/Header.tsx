@@ -1,8 +1,18 @@
 import { useState } from "react";
-import { Link, useLocation } from "react-router-dom";
-import { Search, ShoppingBag, Heart, User, Menu, X } from "lucide-react";
+import { Link, useLocation, useNavigate } from "react-router-dom";
+import { Search, ShoppingBag, Heart, User, Menu, X, LayoutDashboard, Package, LogOut, UserCircle2 } from "lucide-react";
 import { useCart } from "@/context/CartContext";
 import { useWishlist } from "@/context/WishlistContext";
+import { useAuth } from "@/context/AuthContext";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
+import AuthDialog from "@/components/auth/AuthDialog";
 
 const navLinks = [
   { name: "Home", path: "/" },
@@ -17,12 +27,15 @@ const navLinks = [
 const Header = () => {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
+  const [authOpen, setAuthOpen] = useState(false);
   const { totalItems } = useCart();
   const { items: wishlistItems } = useWishlist();
+  const { user, isAuthenticated, logout } = useAuth();
   const location = useLocation();
+  const navigate = useNavigate();
 
   return (
-    <header className="sticky top-0 z-50 bg-background/95 backdrop-blur-md border-b border-border">
+    <header className="sticky top-0 z-40 bg-background/95 backdrop-blur-md border-b border-border">
       {/* Top banner */}
       <div className="bg-primary text-primary-foreground text-center text-xs py-2 tracking-wider font-body">
         FREE SHIPPING ON ORDERS OVER $100 | USE CODE: <span className="font-semibold">SARAH20</span>
@@ -76,9 +89,49 @@ const Header = () => {
                 </span>
               )}
             </Link>
-            <button className="hidden md:block p-2 text-foreground hover:text-gold transition-colors">
-              <User size={20} />
-            </button>
+
+            {/* Account */}
+            {isAuthenticated && user ? (
+              <DropdownMenu>
+                <DropdownMenuTrigger asChild>
+                  <button className="hidden md:flex items-center gap-2 p-1.5 text-foreground hover:text-gold transition-colors rounded-full">
+                    <div className="h-8 w-8 rounded-full bg-gold text-primary-foreground flex items-center justify-center text-xs font-semibold">
+                      {user.name.charAt(0).toUpperCase()}
+                    </div>
+                  </button>
+                </DropdownMenuTrigger>
+                <DropdownMenuContent align="end" className="w-56 bg-background z-50">
+                  <DropdownMenuLabel>
+                    <div className="flex flex-col">
+                      <span className="font-semibold text-foreground">{user.name}</span>
+                      <span className="text-xs text-muted-foreground font-normal truncate">{user.email}</span>
+                    </div>
+                  </DropdownMenuLabel>
+                  <DropdownMenuSeparator />
+                  <DropdownMenuItem onClick={() => navigate("/account")} className="cursor-pointer">
+                    <LayoutDashboard className="mr-2 h-4 w-4" /> Dashboard
+                  </DropdownMenuItem>
+                  <DropdownMenuItem onClick={() => navigate("/account/profile")} className="cursor-pointer">
+                    <UserCircle2 className="mr-2 h-4 w-4" /> My Profile
+                  </DropdownMenuItem>
+                  <DropdownMenuItem onClick={() => navigate("/account/orders")} className="cursor-pointer">
+                    <Package className="mr-2 h-4 w-4" /> My Orders
+                  </DropdownMenuItem>
+                  <DropdownMenuSeparator />
+                  <DropdownMenuItem onClick={logout} className="cursor-pointer text-destructive focus:text-destructive">
+                    <LogOut className="mr-2 h-4 w-4" /> Sign out
+                  </DropdownMenuItem>
+                </DropdownMenuContent>
+              </DropdownMenu>
+            ) : (
+              <button
+                onClick={() => setAuthOpen(true)}
+                className="hidden md:block p-2 text-foreground hover:text-gold transition-colors"
+                aria-label="Login or Sign up"
+              >
+                <User size={20} />
+              </button>
+            )}
           </div>
         </div>
 
@@ -111,9 +164,35 @@ const Header = () => {
                 {link.name}
               </Link>
             ))}
+            <div className="border-t border-border my-2" />
+            {isAuthenticated && user ? (
+              <>
+                <Link to="/account" onClick={() => setMobileOpen(false)} className="px-6 py-3 text-sm font-medium text-foreground hover:bg-secondary">
+                  Dashboard ({user.name})
+                </Link>
+                <Link to="/account/orders" onClick={() => setMobileOpen(false)} className="px-6 py-3 text-sm font-medium text-foreground hover:bg-secondary">
+                  My Orders
+                </Link>
+                <button
+                  onClick={() => { logout(); setMobileOpen(false); }}
+                  className="text-left px-6 py-3 text-sm font-medium text-destructive hover:bg-secondary"
+                >
+                  Sign out
+                </button>
+              </>
+            ) : (
+              <button
+                onClick={() => { setMobileOpen(false); setAuthOpen(true); }}
+                className="text-left px-6 py-3 text-sm font-medium text-foreground hover:bg-secondary"
+              >
+                Login / Sign up
+              </button>
+            )}
           </nav>
         </div>
       )}
+
+      <AuthDialog open={authOpen} onOpenChange={setAuthOpen} />
     </header>
   );
 };
