@@ -20,6 +20,7 @@ import BestSellers from "./pages/BestSellers";
 import Sale from "./pages/Sale";
 import Wishlist from "./pages/Wishlist";
 import NotFound from "./pages/NotFound";
+import SupportMessenger from "./components/SupportMessenger";
 
 const queryClient = new QueryClient();
 
@@ -48,6 +49,7 @@ const App = () => (
               <Route path="/wishlist" element={<Wishlist />} />
               <Route path="*" element={<NotFound />} />
             </Routes>
+            <SupportMessenger />
           </BrowserRouter>
         </WishlistProvider>
       </CartProvider>
