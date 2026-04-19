@@ -1,6 +1,7 @@
-import React, { createContext, useContext, useState, useCallback } from "react";
+import React, { createContext, useContext, useState, useCallback, useEffect } from "react";
 import { CartItem, Product } from "@/types/product";
 import { toast } from "@/hooks/use-toast";
+import { useAuth } from "./AuthContext";
 
 interface CartContextType {
   items: CartItem[];
@@ -14,8 +15,26 @@ interface CartContextType {
 
 const CartContext = createContext<CartContextType | undefined>(undefined);
 
+const keyFor = (userId?: string) => `sf_cart_${userId ?? "guest"}`;
+
 export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
+  const { user } = useAuth();
   const [items, setItems] = useState<CartItem[]>([]);
+
+  // Load cart whenever user changes (incl. guest)
+  useEffect(() => {
+    try {
+      const raw = localStorage.getItem(keyFor(user?.id));
+      setItems(raw ? JSON.parse(raw) : []);
+    } catch {
+      setItems([]);
+    }
+  }, [user?.id]);
+
+  // Persist on change
+  useEffect(() => {
+    localStorage.setItem(keyFor(user?.id), JSON.stringify(items));
+  }, [items, user?.id]);
 
   const addToCart = useCallback((product: Product, quantity = 1, size?: string, color?: string) => {
     setItems(prev => {
