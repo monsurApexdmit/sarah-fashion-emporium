@@ -1,6 +1,7 @@
-import React, { createContext, useContext, useState, useCallback } from "react";
+import React, { createContext, useContext, useState, useCallback, useEffect } from "react";
 import { Product } from "@/types/product";
 import { toast } from "@/hooks/use-toast";
+import { useAuth } from "./AuthContext";
 
 interface WishlistContextType {
   items: Product[];
@@ -11,8 +12,24 @@ interface WishlistContextType {
 
 const WishlistContext = createContext<WishlistContextType | undefined>(undefined);
 
+const keyFor = (userId?: string) => `sf_wishlist_${userId ?? "guest"}`;
+
 export const WishlistProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
+  const { user } = useAuth();
   const [items, setItems] = useState<Product[]>([]);
+
+  useEffect(() => {
+    try {
+      const raw = localStorage.getItem(keyFor(user?.id));
+      setItems(raw ? JSON.parse(raw) : []);
+    } catch {
+      setItems([]);
+    }
+  }, [user?.id]);
+
+  useEffect(() => {
+    localStorage.setItem(keyFor(user?.id), JSON.stringify(items));
+  }, [items, user?.id]);
 
   const addToWishlist = useCallback((product: Product) => {
     setItems(prev => {
