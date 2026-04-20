@@ -3,8 +3,8 @@ import { Mail, Phone, MapPin } from "lucide-react";
 
 const Footer = () => (
   <footer className="bg-primary text-primary-foreground">
-    <div className="container mx-auto px-4 py-16">
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
+    <div className="container mx-auto px-4 py-12 sm:py-16">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 sm:gap-10">
         {/* Brand */}
         <div>
           <h3 className="font-heading text-2xl font-bold mb-4">Sarah <span className="text-gold">Fashion</span></h3>
@@ -50,7 +50,7 @@ const Footer = () => (
           </ul>
           <div className="mt-6">
             <p className="text-xs text-primary-foreground/50 mb-2">Payment Methods</p>
-            <div className="flex gap-2 text-xs text-primary-foreground/60 font-body">
+            <div className="flex flex-wrap gap-2 text-xs text-primary-foreground/60 font-body">
               <span className="px-2 py-1 border border-primary-foreground/20 rounded">Visa</span>
               <span className="px-2 py-1 border border-primary-foreground/20 rounded">Mastercard</span>
               <span className="px-2 py-1 border border-primary-foreground/20 rounded">PayPal</span>

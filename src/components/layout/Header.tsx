@@ -37,25 +37,26 @@ const Header = () => {
   return (
     <header className="sticky top-0 z-40 bg-background/95 backdrop-blur-md border-b border-border">
       {/* Top banner */}
-      <div className="bg-primary text-primary-foreground text-center text-xs py-2 tracking-wider font-body flex items-center justify-center gap-3 flex-wrap px-4">
-        <span>FREE SHIPPING ON ORDERS OVER $100 | USE CODE: <span className="font-semibold">SARAH20</span></span>
+      <div className="bg-primary text-primary-foreground text-center text-[11px] sm:text-xs py-2 tracking-wider font-body flex items-center justify-center gap-2 sm:gap-3 flex-wrap px-3">
+        <span className="hidden sm:inline">FREE SHIPPING ON ORDERS OVER $100 | USE CODE: <span className="font-semibold">SARAH20</span></span>
+        <span className="sm:hidden">FREE SHIPPING $100+ · CODE <span className="font-semibold">SARAH20</span></span>
         <Link to="/track-order" className="underline underline-offset-2 hover:text-gold transition-colors">Track Order</Link>
       </div>
 
       <div className="container mx-auto px-4">
         <div className="flex items-center justify-between h-16 md:h-20">
           {/* Mobile menu toggle */}
-          <button onClick={() => setMobileOpen(!mobileOpen)} className="md:hidden p-2 text-foreground">
+          <button onClick={() => setMobileOpen(!mobileOpen)} className="lg:hidden p-2 text-foreground">
             {mobileOpen ? <X size={24} /> : <Menu size={24} />}
           </button>
 
           {/* Logo */}
-          <Link to="/" className="font-heading text-2xl md:text-3xl font-bold tracking-tight text-foreground">
+          <Link to="/" className="font-heading text-xl sm:text-2xl md:text-3xl font-bold tracking-tight text-foreground whitespace-nowrap">
             Sarah <span className="text-gold">Fashion</span>
           </Link>
 
           {/* Desktop nav */}
-          <nav className="hidden md:flex items-center gap-8">
+          <nav className="hidden lg:flex items-center gap-6 xl:gap-8">
             {navLinks.map(link => (
               <Link
                 key={link.path}
@@ -70,7 +71,7 @@ const Header = () => {
           </nav>
 
           {/* Icons */}
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-1 sm:gap-2">
             <button onClick={() => setSearchOpen(!searchOpen)} className="p-2 text-foreground hover:text-gold transition-colors">
               <Search size={20} />
             </button>
@@ -95,7 +96,7 @@ const Header = () => {
             {isAuthenticated && user ? (
               <DropdownMenu>
                 <DropdownMenuTrigger asChild>
-                  <button className="hidden md:flex items-center gap-2 p-1.5 text-foreground hover:text-gold transition-colors rounded-full">
+                  <button className="hidden sm:flex items-center gap-2 p-1.5 text-foreground hover:text-gold transition-colors rounded-full">
                     <div className="h-8 w-8 rounded-full bg-gold text-primary-foreground flex items-center justify-center text-xs font-semibold">
                       {user.name.charAt(0).toUpperCase()}
                     </div>
@@ -127,7 +128,7 @@ const Header = () => {
             ) : (
               <button
                 onClick={() => setAuthOpen(true)}
-                className="hidden md:block p-2 text-foreground hover:text-gold transition-colors"
+                className="hidden sm:block p-2 text-foreground hover:text-gold transition-colors"
                 aria-label="Login or Sign up"
               >
                 <User size={20} />
@@ -151,7 +152,7 @@ const Header = () => {
 
       {/* Mobile nav */}
       {mobileOpen && (
-        <div className="md:hidden bg-background border-t border-border animate-slide-in">
+        <div className="lg:hidden bg-background border-t border-border animate-slide-in">
           <nav className="flex flex-col py-4">
             {navLinks.map(link => (
               <Link
