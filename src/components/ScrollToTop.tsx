@@ -19,7 +19,7 @@ const ScrollToTop = () => {
       onClick={scrollUp}
       aria-label="Scroll to top"
       className={cn(
-        "fixed bottom-6 right-6 z-50 h-12 w-12 rounded-full bg-gold text-primary-foreground shadow-lg flex items-center justify-center transition-all duration-300 hover:scale-110 hover:bg-gold/90",
+        "fixed bottom-24 right-6 z-50 h-12 w-12 rounded-full bg-gold text-primary-foreground shadow-lg flex items-center justify-center transition-all duration-300 hover:scale-110 hover:bg-gold/90",
         visible ? "opacity-100 translate-y-0 pointer-events-auto" : "opacity-0 translate-y-4 pointer-events-none"
       )}
     >
