@@ -148,6 +148,11 @@ const AuthDialog = ({ open, onOpenChange }: AuthDialogProps) => {
             {/* LOGIN */}
             <TabsContent value="login" className="mt-5">
               <form onSubmit={handleLogin} className="space-y-4">
+                <GoogleButton label="Continue with Google" />
+                <div className="relative py-1">
+                  <Separator />
+                  <span className="absolute left-1/2 -translate-x-1/2 -top-2.5 bg-background px-2 text-[10px] uppercase tracking-widest text-muted-foreground">or sign in with email</span>
+                </div>
                 <div className="space-y-1.5">
                   <Label htmlFor="lemail" className="text-xs font-medium text-muted-foreground uppercase tracking-wide">Email</Label>
                   <div className="relative">
@@ -185,6 +190,11 @@ const AuthDialog = ({ open, onOpenChange }: AuthDialogProps) => {
             {/* SIGNUP */}
             <TabsContent value="signup" className="mt-5">
               <form onSubmit={handleSignup} className="space-y-4">
+                <GoogleButton label="Sign up with Google" />
+                <div className="relative py-1">
+                  <Separator />
+                  <span className="absolute left-1/2 -translate-x-1/2 -top-2.5 bg-background px-2 text-[10px] uppercase tracking-widest text-muted-foreground">or with email</span>
+                </div>
                 <div className="space-y-1.5">
                   <Label htmlFor="sname" className="text-xs font-medium text-muted-foreground uppercase tracking-wide">Full name</Label>
                   <div className="relative">
