@@ -148,7 +148,7 @@ const SupportMessenger = () => {
               e.preventDefault();
               sendMessage(input);
             }}
-            className="flex items-center gap-2 p-3 border-t border-border bg-background"
+            className="flex items-center gap-2 p-3 pr-20 border-t border-border bg-background"
           >
             <Input
               value={input}
