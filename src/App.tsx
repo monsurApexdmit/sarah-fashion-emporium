@@ -21,6 +21,7 @@ import NewArrivals from "./pages/NewArrivals";
 import BestSellers from "./pages/BestSellers";
 import Sale from "./pages/Sale";
 import Wishlist from "./pages/Wishlist";
+import TrackOrder from "./pages/TrackOrder";
 import NotFound from "./pages/NotFound";
 import SupportMessenger from "./components/SupportMessenger";
 import ScrollToTop from "./components/ScrollToTop";
@@ -58,6 +59,7 @@ const App = () => (
                   <Route path="/best-sellers" element={<BestSellers />} />
                   <Route path="/sale" element={<Sale />} />
                   <Route path="/wishlist" element={<Wishlist />} />
+                  <Route path="/track-order" element={<TrackOrder />} />
 
                   {/* Account dashboard (protected) */}
                   <Route

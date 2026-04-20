@@ -37,8 +37,9 @@ const Header = () => {
   return (
     <header className="sticky top-0 z-40 bg-background/95 backdrop-blur-md border-b border-border">
       {/* Top banner */}
-      <div className="bg-primary text-primary-foreground text-center text-xs py-2 tracking-wider font-body">
-        FREE SHIPPING ON ORDERS OVER $100 | USE CODE: <span className="font-semibold">SARAH20</span>
+      <div className="bg-primary text-primary-foreground text-center text-xs py-2 tracking-wider font-body flex items-center justify-center gap-3 flex-wrap px-4">
+        <span>FREE SHIPPING ON ORDERS OVER $100 | USE CODE: <span className="font-semibold">SARAH20</span></span>
+        <Link to="/track-order" className="underline underline-offset-2 hover:text-gold transition-colors">Track Order</Link>
       </div>
 
       <div className="container mx-auto px-4">
