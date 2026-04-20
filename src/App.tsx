@@ -23,6 +23,7 @@ import Sale from "./pages/Sale";
 import Wishlist from "./pages/Wishlist";
 import NotFound from "./pages/NotFound";
 import SupportMessenger from "./components/SupportMessenger";
+import ScrollToTop from "./components/ScrollToTop";
 import RequireAuth from "./components/auth/RequireAuth";
 import AccountLayout from "./components/account/AccountLayout";
 import AccountDashboard from "./pages/account/AccountDashboard";
@@ -76,6 +77,7 @@ const App = () => (
                   <Route path="*" element={<NotFound />} />
                 </Routes>
                 <SupportMessenger />
+                <ScrollToTop />
               </BrowserRouter>
             </OrdersProvider>
           </WishlistProvider>
