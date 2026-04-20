@@ -40,20 +40,13 @@ const computeProgress = (order: Order): number => {
 const TrackOrder = () => {
   const [params, setParams] = useSearchParams();
   const [orderId, setOrderId] = useState(params.get("id") || "");
-  const [email, setEmail] = useState(params.get("email") || "");
   const [order, setOrder] = useState<Order | null>(null);
   const [searched, setSearched] = useState(false);
 
-  const findOrder = (id: string, mail: string) => {
+  const findOrder = (id: string) => {
     try {
       const all: Order[] = JSON.parse(localStorage.getItem(ORDERS_KEY) || "[]");
-      return (
-        all.find(
-          (o) =>
-            o.id.toLowerCase() === id.trim().toLowerCase() &&
-            o.shippingAddress.email.toLowerCase() === mail.trim().toLowerCase()
-        ) || null
-      );
+      return all.find((o) => o.id.toLowerCase() === id.trim().toLowerCase()) || null;
     } catch {
       return null;
     }
@@ -61,18 +54,18 @@ const TrackOrder = () => {
 
   const handleTrack = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!orderId.trim() || !email.trim()) {
-      toast({ title: "Missing info", description: "Please enter both order ID and email." });
+    if (!orderId.trim()) {
+      toast({ title: "Missing order ID", description: "Please enter your order ID." });
       return;
     }
-    const found = findOrder(orderId, email);
+    const found = findOrder(orderId);
     setOrder(found);
     setSearched(true);
-    setParams({ id: orderId, email });
+    setParams({ id: orderId });
     if (!found) {
       toast({
         title: "Order not found",
-        description: "Check your order ID and the email used at checkout.",
+        description: "Check your order ID and try again.",
         variant: "destructive",
       });
     }
@@ -87,7 +80,7 @@ const TrackOrder = () => {
         <div className="text-center mb-10">
           <h1 className="font-heading text-3xl md:text-4xl font-bold text-foreground">Track Your Order</h1>
           <p className="text-muted-foreground mt-2 font-body text-sm">
-            Enter your order ID and email to see real-time delivery status.
+            Enter your order ID to see real-time delivery status.
           </p>
         </div>
 
@@ -95,26 +88,14 @@ const TrackOrder = () => {
           onSubmit={handleTrack}
           className="bg-card border border-border rounded-xl p-6 shadow-sm space-y-4"
         >
-          <div className="grid sm:grid-cols-2 gap-4">
-            <div className="space-y-2">
-              <Label htmlFor="orderId">Order ID</Label>
-              <Input
-                id="orderId"
-                placeholder="ORD-XXXXXXXX"
-                value={orderId}
-                onChange={(e) => setOrderId(e.target.value)}
-              />
-            </div>
-            <div className="space-y-2">
-              <Label htmlFor="email">Email</Label>
-              <Input
-                id="email"
-                type="email"
-                placeholder="you@example.com"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-              />
-            </div>
+          <div className="space-y-2">
+            <Label htmlFor="orderId">Order ID</Label>
+            <Input
+              id="orderId"
+              placeholder="ORD-XXXXXXXX"
+              value={orderId}
+              onChange={(e) => setOrderId(e.target.value)}
+            />
           </div>
           <Button type="submit" className="w-full bg-gold hover:bg-gold/90 text-primary-foreground">
             <Search size={16} /> Track Order
@@ -126,7 +107,7 @@ const TrackOrder = () => {
             <Package className="mx-auto h-10 w-10 text-muted-foreground mb-3" />
             <p className="font-heading text-lg text-foreground">No order found</p>
             <p className="text-sm text-muted-foreground mt-1 font-body">
-              Double-check your order ID and the email used at checkout.
+              Double-check your order ID and try again.
             </p>
           </div>
         )}
