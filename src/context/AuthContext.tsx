@@ -31,6 +31,7 @@ interface AuthContextType {
   logout: () => void;
   updateProfile: (patch: Partial<Omit<User, "id" | "createdAt">>) => void;
   resetPassword: (email: string, newPassword: string) => Promise<boolean>;
+  googleAuth: () => Promise<boolean>;
 }
 
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
@@ -120,6 +121,31 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     [user]
   );
 
+  const googleAuth = useCallback(async () => {
+    // Demo-only Google sign-in (no real OAuth — frontend localStorage app).
+    // Picks/creates a fixed demo Google user so the experience is repeatable.
+    const demoEmail = "demo.google.user@gmail.com";
+    const demoName = "Google Demo User";
+    const demoAvatar = `https://api.dicebear.com/7.x/initials/svg?seed=${encodeURIComponent(demoName)}&backgroundColor=fbbf24`;
+    const users = readUsers();
+    let found = users.find((u) => u.email === demoEmail);
+    if (!found) {
+      found = {
+        id: crypto.randomUUID(),
+        name: demoName,
+        email: demoEmail,
+        password: obfuscate(crypto.randomUUID()),
+        avatar: demoAvatar,
+        createdAt: new Date().toISOString(),
+      };
+      writeUsers([...users, found]);
+    }
+    localStorage.setItem(SESSION_KEY, found.id);
+    setUser(stripPassword(found));
+    toast({ title: "Signed in with Google", description: `Welcome, ${found.name}.` });
+    return true;
+  }, []);
+
   const resetPassword = useCallback(async (email: string, newPassword: string) => {
     const users = readUsers();
     const idx = users.findIndex((u) => u.email === email.trim().toLowerCase());
@@ -143,6 +169,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
         logout,
         updateProfile,
         resetPassword,
+        googleAuth,
       }}
     >
       {children}
