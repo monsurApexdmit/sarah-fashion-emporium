@@ -89,7 +89,7 @@ const SupportMessenger = () => {
 
       {/* Chat window */}
       {open && (
-        <div className="fixed bottom-24 right-6 z-50 w-[calc(100vw-3rem)] sm:w-96 h-[32rem] max-h-[calc(100vh-8rem)] bg-background border border-border rounded-2xl shadow-2xl flex flex-col overflow-hidden animate-fade-in">
+        <div className="fixed bottom-24 right-3 sm:right-6 z-40 w-[calc(100vw-1.5rem)] sm:w-96 h-[32rem] max-h-[calc(100vh-8rem)] bg-background border border-border rounded-2xl shadow-2xl flex flex-col overflow-hidden animate-fade-in">
           {/* Header */}
           <div className="bg-primary text-primary-foreground px-5 py-4">
             <div className="flex items-center gap-3">
@@ -148,7 +148,7 @@ const SupportMessenger = () => {
               e.preventDefault();
               sendMessage(input);
             }}
-            className="flex items-center gap-2 p-3 pr-20 border-t border-border bg-background"
+            className="flex items-center gap-2 p-3 border-t border-border bg-background"
           >
             <Input
               value={input}

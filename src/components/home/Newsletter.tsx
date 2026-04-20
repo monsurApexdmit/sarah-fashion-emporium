@@ -22,7 +22,7 @@ const Newsletter = () => {
           <p className="text-muted-foreground font-body text-sm mb-8">
             Get exclusive access to new collections, special offers, and fashion tips.
           </p>
-          <form onSubmit={handleSubmit} className="flex gap-2">
+          <form onSubmit={handleSubmit} className="flex flex-col sm:flex-row gap-2">
             <input
               type="email"
               value={email}
@@ -31,7 +31,7 @@ const Newsletter = () => {
               className="flex-1 px-4 py-3 bg-secondary text-foreground rounded-sm border border-border focus:outline-none focus:ring-2 focus:ring-gold font-body text-sm"
               required
             />
-            <button type="submit" className="px-6 py-3 bg-primary text-primary-foreground font-body font-semibold text-sm hover:bg-gold transition-colors rounded-sm flex items-center gap-2">
+            <button type="submit" className="px-6 py-3 bg-primary text-primary-foreground font-body font-semibold text-sm hover:bg-gold transition-colors rounded-sm flex items-center justify-center gap-2 whitespace-nowrap">
               <Send size={16} /> Subscribe
             </button>
           </form>

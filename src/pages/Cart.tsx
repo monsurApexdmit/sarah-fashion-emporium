@@ -32,28 +32,28 @@ const Cart = () => {
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
           <div className="lg:col-span-2 space-y-4">
             {items.map(item => (
-              <div key={item.product.id} className="flex gap-4 p-4 bg-card border border-border rounded-lg">
-                <Link to={`/product/${item.product.id}`} className="w-24 h-32 rounded overflow-hidden flex-shrink-0">
+              <div key={item.product.id} className="flex gap-3 sm:gap-4 p-3 sm:p-4 bg-card border border-border rounded-lg">
+                <Link to={`/product/${item.product.id}`} className="w-20 h-24 sm:w-24 sm:h-32 rounded overflow-hidden flex-shrink-0">
                   <img src={item.product.image} alt={item.product.name} className="w-full h-full object-cover" loading="lazy" />
                 </Link>
-                <div className="flex-1 flex flex-col justify-between">
-                  <div>
-                    <Link to={`/product/${item.product.id}`} className="font-heading font-semibold text-foreground hover:text-gold transition-colors">{item.product.name}</Link>
-                    <div className="flex gap-2 text-xs text-muted-foreground font-body mt-1">
+                <div className="flex-1 min-w-0 flex flex-col justify-between">
+                  <div className="min-w-0">
+                    <Link to={`/product/${item.product.id}`} className="font-heading text-sm sm:text-base font-semibold text-foreground hover:text-gold transition-colors line-clamp-2">{item.product.name}</Link>
+                    <div className="flex flex-wrap gap-x-2 gap-y-0.5 text-xs text-muted-foreground font-body mt-1">
                       {item.size && <span>Size: {item.size}</span>}
                       {item.color && <span>Color: {item.color}</span>}
                     </div>
                   </div>
-                  <div className="flex items-center justify-between mt-2">
+                  <div className="flex items-center justify-between mt-2 gap-2 flex-wrap">
                     <div className="flex items-center border border-border rounded-sm">
                       <button onClick={() => updateQuantity(item.product.id, item.quantity - 1)} className="p-1.5 hover:bg-secondary"><Minus size={14} /></button>
                       <span className="px-3 text-sm font-body">{item.quantity}</span>
                       <button onClick={() => updateQuantity(item.product.id, item.quantity + 1)} className="p-1.5 hover:bg-secondary"><Plus size={14} /></button>
                     </div>
-                    <span className="font-body font-bold text-foreground">${((item.product.discountPrice || item.product.price) * item.quantity).toFixed(2)}</span>
+                    <span className="font-body font-bold text-foreground text-sm sm:text-base">${((item.product.discountPrice || item.product.price) * item.quantity).toFixed(2)}</span>
                   </div>
                 </div>
-                <button onClick={() => removeFromCart(item.product.id)} className="text-muted-foreground hover:text-destructive self-start"><X size={18} /></button>
+                <button onClick={() => removeFromCart(item.product.id)} className="text-muted-foreground hover:text-destructive self-start p-1 -m-1"><X size={18} /></button>
               </div>
             ))}
           </div>
