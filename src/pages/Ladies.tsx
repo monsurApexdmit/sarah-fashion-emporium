@@ -6,7 +6,7 @@ import ProductCard from "@/components/ProductCard";
 import { products } from "@/data/products";
 import { SlidersHorizontal, X } from "lucide-react";
 
-const subcategories = ["All", "Dresses", "Tops", "Sarees / Ethnic Wear", "Bags", "Shoes", "Accessories"];
+const subcategories = ["All", "Burka", "Hijab", "Abaya", "Modest Accessories", "Dresses", "Tops", "Sarees / Ethnic Wear", "Bags", "Shoes", "Accessories"];
 
 const Ladies = () => {
   const [searchParams] = useSearchParams();

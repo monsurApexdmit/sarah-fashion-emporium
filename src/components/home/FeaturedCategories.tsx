@@ -2,12 +2,12 @@ import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 
 const categories = [
+  { name: "Burka", image: "https://images.unsplash.com/photo-1611042553365-9b101441c135?w=400&h=500&fit=crop", path: "/ladies?cat=Burka" },
+  { name: "Hijab", image: "https://images.unsplash.com/photo-1564257631407-4deb1f99d992?w=400&h=500&fit=crop", path: "/ladies?cat=Hijab" },
+  { name: "Abaya", image: "https://images.unsplash.com/photo-1583391733956-3750e0ff4e8b?w=400&h=500&fit=crop", path: "/ladies?cat=Abaya" },
+  { name: "Accessories", image: "https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?w=400&h=500&fit=crop", path: "/ladies?cat=Modest+Accessories" },
   { name: "Dresses", image: "https://images.unsplash.com/photo-1595777457583-95e059d581b8?w=400&h=500&fit=crop", path: "/ladies?cat=Dresses" },
   { name: "Shirts", image: "https://images.unsplash.com/photo-1602810318383-e386cc2a3ccf?w=400&h=500&fit=crop", path: "/gents?cat=Shirts" },
-  { name: "Bags", image: "https://images.unsplash.com/photo-1584917865442-de89df76afd3?w=400&h=500&fit=crop", path: "/ladies?cat=Bags" },
-  { name: "Shoes", image: "https://images.unsplash.com/photo-1543163521-1bf539c55dd2?w=400&h=500&fit=crop", path: "/ladies?cat=Shoes" },
-  { name: "Watches", image: "https://images.unsplash.com/photo-1524592094714-0f0654e20314?w=400&h=500&fit=crop", path: "/gents?cat=Watches+%26+Accessories" },
-  { name: "Ethnic Wear", image: "https://images.unsplash.com/photo-1610030469983-98e550d6193c?w=400&h=500&fit=crop", path: "/ladies?cat=Sarees+%2F+Ethnic+Wear" },
 ];
 
 const FeaturedCategories = () => (
