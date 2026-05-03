@@ -44,7 +44,7 @@ const ProductDetails = () => {
   return (
     <div className="min-h-screen">
       <Header />
-      <main className="container mx-auto px-4 py-8 md:py-12">
+      <main className="container mx-auto px-4 py-8 md:py-12 pb-32 md:pb-12">
         {/* Breadcrumb */}
         <div className="flex items-center gap-2 text-sm font-body text-muted-foreground mb-8">
           <Link to="/" className="hover:text-gold">Home</Link>
@@ -226,6 +226,34 @@ const ProductDetails = () => {
         )}
       </main>
       <Footer />
+
+      {/* Mobile sticky add-to-cart */}
+      <div
+        className="md:hidden fixed inset-x-0 bottom-16 z-40 bg-background/95 backdrop-blur-md border-t border-border px-4 py-3 flex items-center gap-3 shadow-lg"
+        style={{ paddingBottom: "calc(0.75rem + env(safe-area-inset-bottom))" }}
+      >
+        <div className="flex flex-col">
+          <span className="text-[10px] uppercase tracking-wider text-muted-foreground font-body">Price</span>
+          <span className="font-heading text-lg font-bold text-foreground leading-none">
+            ${product.discountPrice || product.price}
+          </span>
+        </div>
+        <button
+          onClick={() => addToCart(product, quantity, selectedSize, selectedColor)}
+          className="flex-1 py-3 bg-primary text-primary-foreground font-body font-semibold text-sm tracking-wider hover:bg-gold transition-colors rounded-sm"
+        >
+          ADD TO CART
+        </button>
+        <button
+          onClick={() => wishlisted ? removeFromWishlist(product.id) : addToWishlist(product)}
+          aria-label="Toggle wishlist"
+          className={`h-11 w-11 border rounded-sm flex items-center justify-center shrink-0 ${
+            wishlisted ? "bg-accent/10 border-accent text-accent" : "border-border text-foreground"
+          }`}
+        >
+          <Heart size={18} className={wishlisted ? "fill-accent" : ""} />
+        </button>
+      </div>
     </div>
   );
 };

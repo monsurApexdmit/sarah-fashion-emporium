@@ -82,14 +82,14 @@ const SupportMessenger = () => {
       <button
         onClick={() => setOpen((o) => !o)}
         aria-label={open ? "Close support chat" : "Open support chat"}
-        className="fixed bottom-6 right-6 z-50 h-14 w-14 rounded-full bg-gold text-primary-foreground shadow-lg hover:scale-105 active:scale-95 transition-transform flex items-center justify-center"
+        className="fixed bottom-20 lg:bottom-6 right-6 z-50 h-14 w-14 rounded-full bg-gold text-primary-foreground shadow-lg hover:scale-105 active:scale-95 transition-transform flex items-center justify-center"
       >
         {open ? <X size={22} /> : <MessageCircle size={22} />}
       </button>
 
       {/* Chat window */}
       {open && (
-        <div className="fixed bottom-24 right-3 sm:right-6 z-40 w-[calc(100vw-1.5rem)] sm:w-96 h-[32rem] max-h-[calc(100vh-8rem)] bg-background border border-border rounded-2xl shadow-2xl flex flex-col overflow-hidden animate-fade-in">
+        <div className="fixed bottom-36 lg:bottom-24 right-3 sm:right-6 z-40 w-[calc(100vw-1.5rem)] sm:w-96 h-[28rem] max-h-[calc(100vh-12rem)] bg-background border border-border rounded-2xl shadow-2xl flex flex-col overflow-hidden animate-fade-in">
           {/* Header */}
           <div className="bg-primary text-primary-foreground px-5 py-4">
             <div className="flex items-center gap-3">

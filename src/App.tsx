@@ -25,6 +25,7 @@ import TrackOrder from "./pages/TrackOrder";
 import NotFound from "./pages/NotFound";
 import SupportMessenger from "./components/SupportMessenger";
 import ScrollToTop from "./components/ScrollToTop";
+import MobileBottomNav from "./components/layout/MobileBottomNav";
 import RequireAuth from "./components/auth/RequireAuth";
 import AccountLayout from "./components/account/AccountLayout";
 import AccountDashboard from "./pages/account/AccountDashboard";
@@ -80,6 +81,7 @@ const App = () => (
                 </Routes>
                 <SupportMessenger />
                 <ScrollToTop />
+                <MobileBottomNav />
               </BrowserRouter>
             </OrdersProvider>
           </WishlistProvider>
