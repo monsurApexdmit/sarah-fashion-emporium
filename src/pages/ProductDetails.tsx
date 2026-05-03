@@ -44,7 +44,7 @@ const ProductDetails = () => {
   return (
     <div className="min-h-screen">
       <Header />
-      <main className="container mx-auto px-4 py-8 md:py-12">
+      <main className="container mx-auto px-4 py-8 md:py-12 pb-32 md:pb-12">
         {/* Breadcrumb */}
         <div className="flex items-center gap-2 text-sm font-body text-muted-foreground mb-8">
           <Link to="/" className="hover:text-gold">Home</Link>
