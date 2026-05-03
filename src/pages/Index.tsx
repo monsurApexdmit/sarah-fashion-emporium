@@ -2,6 +2,7 @@ import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import HeroBanner from "@/components/home/HeroBanner";
 import FeaturedCategories from "@/components/home/FeaturedCategories";
+import BurkaBanner from "@/components/home/BurkaBanner";
 import NewArrivals from "@/components/home/NewArrivals";
 import BestSellers from "@/components/home/BestSellers";
 import SaleBanner from "@/components/home/SaleBanner";
@@ -14,6 +15,7 @@ const Index = () => (
     <main>
       <HeroBanner />
       <FeaturedCategories />
+      <BurkaBanner />
       <NewArrivals />
       <BestSellers />
       <SaleBanner />
